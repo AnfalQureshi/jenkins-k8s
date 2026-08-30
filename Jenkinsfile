@@ -1,38 +1,24 @@
 pipeline {
     agent any
-    stages{
+
+    stages {
+
         stage('Checkout') {
             steps {
-                echo 'Checking...'
                 checkout scm
             }
-        }   
+        }
+
         stage('Build') {
             steps {
-                echo 'Building...'
-
+                echo 'Building application...'
             }
         }
+
         stage('Test') {
             steps {
-                echo 'Testing...'
+                echo 'Running tests...'
             }
         }
-        stage('Docker Build') {
-            steps {
-                bat 'docker build -t my-image:v1 .'
-            }
-        }
-        stage('Deploy'){
-            steps {
-                echo 'Deploying to Kubernetes...'
-            }
-        }
-        stage('Verify') {
-            steps {
-                bat 'kubectl rollout status deployment/myapp'
-            }
-        }
-
     }
 }
