@@ -21,9 +21,45 @@ pipeline {
             }
         }
 
-        stage('Docker Version') {
+         stage('Docker Build') {
             steps {
-                bat 'docker --version'
+                bat 'docker build -t myapp:%BUILD_NUMBER% .'
+            }
+        }
+
+        stage('Docker Test') {
+            steps {
+                bat 'docker run -d --name myapp-test -p 5000:5000 myapp:%BUILD_NUMBER%'
+                bat 'timeout /t 5'
+                bat 'curl http://localhost:5000/health'
+                bat 'docker stop myapp-test'
+                bat 'docker rm myapp-test'
+            }
+        }
+
+        stage('Load Image into Minikube') {
+            steps {
+                bat 'minikube image load myapp:%BUILD_NUMBER%'
+            }
+        }
+
+        stage('Deploy to Kubernetes') {
+            steps {
+                bat 'kubectl apply -f k8s/'
+                bat 'kubectl set image deployment/myapp myapp=myapp:%BUILD_NUMBER%'
+            }
+        }
+
+        stage('Verify Rollout') {
+            steps {
+                bat 'kubectl rollout status deployment/myapp'
+            }
+        }
+
+        stage('Verify Kubernetes') {
+            steps {
+                bat 'kubectl get pods'
+                bat 'kubectl get services'
             }
         }
     }
