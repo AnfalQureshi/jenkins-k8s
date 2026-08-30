@@ -1,16 +1,12 @@
 apiVersion: apps/v1
-
 kind: Deployment
 metadata:
   name: myapp
-
 spec:
   replicas: 2
-
   selector:
     matchLabels:
       app: myapp
-
   template:
     metadata:
       labels:
@@ -18,16 +14,7 @@ spec:
     spec:
       containers:
         - name: myapp
-          image: myapp:v1
+          image: myapp:14
+          imagePullPolicy: Never
           ports:
             - containerPort: 5000
-
-          resources:
-            requests:
-              memory: "128Mi"
-              cpu: "100m"
-            limits:
-              memory: "256Mi"
-              cpu: "500m"  
-
-
