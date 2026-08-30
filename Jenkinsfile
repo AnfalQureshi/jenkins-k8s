@@ -23,13 +23,13 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                bat 'docker build -t myapp:v1 .'
+               bat 'docker build -t myapp:%BUILD_NUMBER% .'
             }
         }
 
         stage('Docker Test') {
             steps {
-                bat 'docker run -d --name myapp-test -p 5000:5000 myapp:v1'
+                bat 'docker run -d --name myapp-test -p 5000:5000 myapp:%BUILD_NUMBER%'
                 bat 'timeout /t 5'
                 bat 'curl http://localhost:5000/health'
                 bat 'docker stop myapp-test'
@@ -39,14 +39,14 @@ pipeline {
 
         stage('Load Image into Minikube') {
             steps {
-                bat 'minikube image load myapp:v1'
+                bat 'minikube image load myapp:%BUILD_NUMBER%'
             }
         }
 
         stage('Deploy to Kubernetes') {
             steps {
                 bat 'kubectl apply -f k8s/'
-                bat 'kubectl set image deployment/myapp myapp=myapp:v1'
+                bat 'kubectl set image deployment/myapp myapp=myapp:%BUILD_NUMBER%'
             }
         }
 
