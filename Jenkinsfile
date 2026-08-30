@@ -31,7 +31,7 @@ pipeline {
             steps {
                 bat 'docker rm -f myapp 2>NUL || exit /B 0'
                 bat 'docker run -d --name myapp -p 5000:5000 myapp:%BUILD_NUMBER%'
-                bat 'curl http://localhost:5000/health'
+                bat 'curl http://localhost:5000/'
                 bat 'docker stop myapp'
                 bat 'docker rm myapp'
             }
