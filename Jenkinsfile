@@ -20,5 +20,11 @@ pipeline {
                 echo 'Running tests...'
             }
         }
+
+        stage('Docker Version') {
+            steps {
+                bat 'docker --version'
+            }
+        }
     }
 }
