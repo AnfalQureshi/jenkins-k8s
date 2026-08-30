@@ -37,11 +37,16 @@ pipeline {
             }
         }
 
-        stage('Load Image into Minikube') {
-            steps {
-                bat 'minikube image load myapp:%BUILD_NUMBER%'
-            }
-        }
+        stage('Load Image to Minikube') {
+    environment {
+        // ⚠️ Replace 'Your-Windows-Username' with your actual Windows account name
+        MINIKUBE_HOME = "C:\\Users\\anfal"
+    }
+    steps {
+        // Use standard Windows batch execution
+        bat 'minikube image load myapp:16'
+    }
+}
 
         stage('Deploy to Kubernetes') {
             steps {
