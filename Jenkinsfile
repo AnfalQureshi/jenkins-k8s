@@ -21,15 +21,15 @@ pipeline {
             }
         }
 
-         stage('Docker Build') {
+        stage('Docker Build') {
             steps {
-                bat 'docker build -t myapp:v1.'
+                bat 'docker build -t myapp:v1 .'
             }
         }
 
         stage('Docker Test') {
             steps {
-                bat 'docker run -d --name myapp-test -p 5000:5000 myapp:v1 .'
+                bat 'docker run -d --name myapp-test -p 5000:5000 myapp:v1'
                 bat 'timeout /t 5'
                 bat 'curl http://localhost:5000/health'
                 bat 'docker stop myapp-test'
@@ -39,7 +39,7 @@ pipeline {
 
         stage('Load Image into Minikube') {
             steps {
-                bat 'minikube image load myapp:v1 .'
+                bat 'minikube image load myapp:v1'
             }
         }
 
